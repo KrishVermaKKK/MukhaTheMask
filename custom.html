@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Mask Customizer | MUKHA STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .workspace { flex: 1; display: grid; grid-template-columns: 320px 1fr; overflow: hidden; }
+    .sidebar {
+      background: var(--bg-surface); border-right: 1px solid var(--border-subtle);
+      padding: 1.3rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.1rem;
+    }
+    .panel-title { font-family: 'Cinzel', serif; color: var(--gold-light); border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.45rem; }
+    .control-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); }
+    label span { color: var(--gold-light); font-weight: 600; }
+    select, input[type="range"] { width: 100%; }
+    select { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-subtle); padding: 0.5rem; border-radius: 6px; }
+    input[type="range"] { accent-color: var(--gold-primary); cursor: pointer; }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+    .swatch { height: 28px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+    .swatch.active { border-color: #ffffff; }
+    .hint-box {
+      font-size: 0.78rem; color: var(--text-muted); background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--border-subtle); padding: 0.75rem; border-radius: 8px;
+    }
+    #viewport { position: relative; width: 100%; height: 100%; background: radial-gradient(circle at center, #1c1814 0%, #090807 100%); }
+    .viewport-badge {
+      position: absolute; bottom: 14px; right: 16px; background: rgba(10, 9, 8, 0.75);
+      border: 1px solid var(--border-subtle); padding: 0.4rem 0.85rem; border-radius: 999px;
+      font-size: 0.78rem; color: var(--text-muted); pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">MUKHA STUDIO</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore Mukhas</a>
+      <a href="custom.html" class="active">3D Customizer</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="panel-title">Mukha Controls</div>
+
+      <div class="control-group">
+        <label for="presetSelect">Archetype</label>
+        <select id="presetSelect">
+          <option value="narasimha">Narasimha (Fierce Gold &amp; Vermilion)</option>
+          <option value="ravana">Ravana (Royal Ocher Crown)</option>
+          <option value="garuda">Garuda (Emerald &amp; Brass)</option>
+          <option value="maricha">Maricha (Earthen Clay)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Pigment Lacquer</label>
+        <div class="swatches">
+          <button type="button" class="swatch" data-color="#b8332a" style="background:#b8332a;" aria-label="Vermilion"></button>
+          <button type="button" class="swatch" data-color="#d4af37" style="background:#d4af37;" aria-label="Gold"></button>
+          <button type="button" class="swatch" data-color="#c97b2b" style="background:#c97b2b;" aria-label="Ocher"></button>
+          <button type="button" class="swatch" data-color="#285943" style="background:#285943;" aria-label="Emerald"></button>
+          <button type="button" class="swatch" data-color="#6e4730" style="background:#6e4730;" aria-label="Earthen Clay"></button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Jaw &amp; Cheek Width <span id="widthVal">1.05</span></label>
+        <input type="range" id="widthSlider" min="0.75" max="1.35" step="0.01" value="1.05" />
+      </div>
+
+      <div class="control-group">
+        <label>Brow Ridge <span id="browVal">0.35</span></label>
+        <input type="range" id="browSlider" min="0.00" max="0.60" step="0.01" value="0.35" />
+      </div>
+
+      <div class="control-group">
+        <label>Metallic Sheen <span id="metalVal">0.45</span></label>
+        <input type="range" id="metalSlider" min="0.00" max="1.00" step="0.05" value="0.45" />
+      </div>
+
+      <div class="control-group">
+        <label>Surface Roughness <span id="roughVal">0.35</span></label>
+        <input type="range" id="roughSlider" min="0.10" max="0.90" step="0.05" value="0.35" />
+      </div>
+
+      <button type="button" class="btn-gold" id="exportBtn">Export .GLB</button>
+      <button type="button" class="btn-ghost" id="resetBtn">Reset Mesh</button>
+
+      <div class="hint-box">
+        <strong>Tip:</strong> Click directly on the mask surface in the viewport to pull/sculpt vertices outward with X-axis symmetry. Drag background to orbit.
+      </div>
+    </aside>
+
+    <main id="viewport">
+      <div class="viewport-badge">Left-Click Mesh: Sculpt &bull; Drag: Orbit &bull; Scroll: Zoom</div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/custom.ts"></script>
+</body>
+</html>

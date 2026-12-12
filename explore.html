@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Mukhas | MUKHA STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    .page-header {
+      padding: 3.5rem 6% 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1), transparent 65%);
+    }
+    .page-header h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--gold-light); margin-bottom: 0.5rem; }
+    .page-header p { color: var(--text-muted); max-width: 620px; }
+    .filter-bar { display: flex; gap: 0.8rem; flex-wrap: wrap; padding: 1.6rem 6%; }
+    .filter-btn {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-subtle);
+      padding: 0.55rem 1.2rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--gold-primary); color: #0a0908; font-weight: 600; border-color: var(--gold-primary); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.8rem; padding: 1rem 6% 5rem; }
+    .mukha-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s, border-color 0.25s;
+    }
+    .mukha-card:hover { transform: translateY(-4px); border-color: var(--gold-primary); }
+    .card-visual { height: 190px; display: grid; place-items: center; position: relative; border-bottom: 1px solid var(--border-subtle); }
+    .badge {
+      position: absolute; top: 12px; right: 12px; background: rgba(10, 9, 8, 0.8);
+      border: 1px solid var(--border-subtle); color: var(--gold-light); font-size: 0.72rem;
+      padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .glyph { font-family: 'Cinzel', serif; font-size: 3rem; color: var(--gold-light); }
+    .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-body h3 { font-family: 'Cinzel', serif; color: var(--text-main); font-size: 1.18rem; margin-bottom: 0.45rem; }
+    .card-body p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.3rem; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .poly-count { font-size: 0.78rem; color: var(--text-muted); }
+    .customize-link {
+      padding: 0.5rem 1.1rem; background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold-primary);
+      color: var(--gold-light); text-decoration: none; border-radius: 6px; font-size: 0.84rem; font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .customize-link:hover { background: var(--gold-primary); color: #0a0908; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">MUKHA STUDIO</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html" class="active">Explore Mukhas</a>
+      <a href="custom.html">3D Customizer</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Explore Traditional Mukhas</h1>
+    <p>Select an iconic Majuli Satriya mask archetype to inspect its craft lineage or open it directly inside the 3D customizer.</p>
+  </section>
+
+  <div class="filter-bar">
+    <button type="button" class="filter-btn active" data-filter="all">All Archetypes</button>
+    <button type="button" class="filter-btn" data-filter="mukh">Mukh Mukha (Face)</button>
+    <button type="button" class="filter-btn" data-filter="lotokai">Lotokai (Articulated)</button>
+    <button type="button" class="filter-btn" data-filter="bor">Bor Mukha (Giant)</button>
+  </div>
+
+  <main class="gallery-grid">
+    <article class="mukha-card" data-category="mukh">
+      <div class="card-visual" style="background: radial-gradient(circle, rgba(184,51,42,0.35), #120f0d);">
+        <span class="badge">Mukh Mukha</span>
+        <div class="glyph">&#x2600;</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>Narasimha Mukha</h3>
+          <p>Fierce lion-deity visage featuring bold vermilion pigment, flared nostrils, and gilded crown ridges.</p>
+        </div>
+        <div class="card-footer">
+          <span class="poly-count">4.2k Tris &bull; .GLB</span>
+          <a href="custom.html?preset=narasimha" class="customize-link">Customize 3D &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="mukha-card" data-category="bor">
+      <div class="card-visual" style="background: radial-gradient(circle, rgba(212,175,55,0.28), #120f0d);">
+        <span class="badge">Bor Mukha</span>
+        <div class="glyph">&#x265B;</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>Dashanana Ravana</h3>
+          <p>Ten-headed ceremonial warrior structure with dramatic arched brows and royal ochre-and-gold lacquer.</p>
+        </div>
+        <div class="card-footer">
+          <span class="poly-count">6.8k Tris &bull; .GLB</span>
+          <a href="custom.html?preset=ravana" class="customize-link">Customize 3D &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="mukha-card" data-category="lotokai">
+      <div class="card-visual" style="background: radial-gradient(circle, rgba(46,125,95,0.28), #120f0d);">
+        <span class="badge">Lotokai</span>
+        <div class="glyph">&#x2694;</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>Garuda Vahana</h3>
+          <p>Articulated beak and expressive brow geometry inspired by Bhaona theatrical performances in Majuli.</p>
+        </div>
+        <div class="card-footer">
+          <span class="poly-count">5.1k Tris &bull; .GLB</span>
+          <a href="custom.html?preset=garuda" class="customize-link">Customize 3D &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="mukha-card" data-category="mukh">
+      <div class="card-visual" style="background: radial-gradient(circle, rgba(160,115,65,0.32), #120f0d);">
+        <span class="badge">Mukh Mukha</span>
+        <div class="glyph">&#x2736;</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>Maricha &amp; Subahu</h3>
+          <p>Classical demon-chieftain face mask with pronounced fangs, sweeping mustache contours, and natural clay finish.</p>
+        </div>
+        <div class="card-footer">
+          <span class="poly-count">3.9k Tris &bull; .GLB</span>
+          <a href="custom.html?preset=maricha" class="customize-link">Customize 3D &rarr;</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Mukha Studio &mdash; Preserving Majuli Mask Craft Through Interactive Web 3D.
+  </footer>
+
+  <script type="module" src="/src/explore.ts"></script>
+</body>
+</html>
