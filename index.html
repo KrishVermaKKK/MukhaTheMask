@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mukha Editor</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header><h1>Mukha Editor</h1><p id="status" role="status">Loading mask...</p><input type="file" id="file" accept=".glb" hidden><button id="import">Import GLB</button><button id="download">Download GLB</button></header>
+<main id="view"></main>
+<aside>
+  <h2>Mouse</h2>
+  <label><input type="radio" name="tool" value="rotate" checked> Rotate view</label>
+  <label><input type="radio" name="tool" value="pull"> Pull surface</label>
+  <label>Brush size <input type="range" id="radius" min="0.05" max="0.6" step="0.01" value="0.2"></label>
+  <label><input type="checkbox" id="mirror" checked> Mirror left and right</label>
+
+  <h2>Stretch whole mask</h2>
+  <label>Width <input type="range" id="sx" min="0.5" max="2" step="0.01" value="1"></label>
+  <label>Height <input type="range" id="sy" min="0.5" max="2" step="0.01" value="1"></label>
+  <label>Depth <input type="range" id="sz" min="0.5" max="2" step="0.01" value="1"></label>
+
+  <h2>Colour</h2>
+  <label>Mask colour <input type="color" id="color" value="#ffffff"></label>
+  <label><input type="checkbox" id="plain"> Hide original texture</label>
+
+  <button id="undo">Undo pull</button>
+  <button id="reset">Reset mask</button>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
