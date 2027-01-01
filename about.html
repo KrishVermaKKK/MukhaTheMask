@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | MUKHA STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    .container { max-width: 960px; margin: 0 auto; padding: 4rem 6% 5rem; }
+    .eyebrow { color: var(--gold-primary); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.8rem; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 3.8vw, 3.2rem); color: var(--gold-light); line-height: 1.18; margin-bottom: 1.5rem; }
+    .lead { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 3rem; }
+    .grid-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem; margin-bottom: 3rem; }
+    .info-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 2rem; }
+    .info-box h2 { font-family: 'Cinzel', serif; color: var(--gold-primary); font-size: 1.25rem; margin-bottom: 0.8rem; }
+    .info-box p { color: var(--text-muted); font-size: 0.95rem; }
+    .pipeline { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 2.2rem; }
+    .pipeline h2 { font-family: 'Cinzel', serif; color: var(--gold-light); margin-bottom: 1rem; }
+    .pipeline ul { list-style: none; display: grid; gap: 0.9rem; color: var(--text-muted); }
+    .pipeline li strong { color: var(--gold-primary); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">MUKHA STUDIO</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore Mukhas</a>
+      <a href="custom.html">3D Customizer</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">Culture Meets Real-Time Graphics</span>
+    <h1>Bridging Majuli's Mukha Xilpa with Interactive 3D</h1>
+    <p class="lead">
+      Mukha Studio brings the traditional mask-making heritage of Assam's Satras into a modern browser-based 3D creation workspace—allowing artists, students, and creators to explore, customize, and export digital Mukhas without heavy desktop software.
+    </p>
+
+    <div class="grid-two">
+      <div class="info-box">
+        <h2>The Living Tradition</h2>
+        <p>
+          Originated by Srimanta Sankardeva for <em>Bhaona</em> theatrical performances, traditional Mukhas are handcrafted from bamboo strips, river clay (<em>kumar mati</em>), cloth, and natural pigments like <em>hengul</em> (vermilion) and <em>haital</em> (ocher).
+        </p>
+      </div>
+      <div class="info-box">
+        <h2>Browser-Only 3D Forge</h2>
+        <p>
+          Built with Three.js, TypeScript, and WebGL, our studio replaces complex desktop modeling setups with instant browser sculpting, physically based lacquer materials, and one-click <code>.glb</code> asset exports.
+        </p>
+      </div>
+    </div>
+
+    <section class="pipeline">
+      <h2>Blender &amp; WebGL Workflow</h2>
+      <ul>
+        <li><strong>Base Meshes:</strong> Sculpted in Blender with clean quad topology and exported as binary <code>.glb</code> files.</li>
+        <li><strong>Browser Customization:</strong> Loaded in Three.js for real-time symmetrical vertex sculpting, proportion sliders, and metallic shader tuning.</li>
+        <li><strong>Portable Export:</strong> Download your customized Mukha as <code>.glb</code> for further rendering in Blender, WebXR showcases, or 3D printing conversion.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Mukha Studio &mdash; Open Collaboration Project.
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

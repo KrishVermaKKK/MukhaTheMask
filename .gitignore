@@ -1,2 +1,9 @@
+<<<<<<< HEAD
 .vercel
 .env*
+=======
+node_modules/
+dist/
+.DS_Store
+*.local
+>>>>>>> a4cedf51839e64073e21e36c28170b16d281d0df
